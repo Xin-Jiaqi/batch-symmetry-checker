@@ -145,8 +145,12 @@ CI also consumes the versioned `batch-smoke-v1` split from
 [`materials-structure-benchmark`](https://github.com/Xin-Jiaqi/materials-structure-benchmark).
 It verifies 12 pinned, redistributable structures (six CC BY 4.0 monolayers and
 six CC0 bulks) at four tolerances, producing 48 deterministic records whose source
-hashes are bound to the benchmark manifest. This is a parsing, provenance, and
-reporting contract; it does not establish stability, synthesizability,
+hashes are bound to the benchmark manifest. CI compares every record from the
+pymatgen reader with the core adapter, using core 0.0.2 on Python 3.10 and
+0.0.3 on Python 3.14. To run the same check locally, install the core I/O
+dependencies and set `MATERIALS_STRUCTURE_BENCHMARK_ROOT` to the benchmark
+checkout before running pytest. These checks cover parsing, provenance and
+reporting. They do not establish stability, synthesizability,
 ferroelectricity, layer-group ground truth, or any other material property.
 
 For research use, cite the exact version using [`CITATION.cff`](CITATION.cff). A DOI or preferred paper citation will be added only when a corresponding release or publication exists.
