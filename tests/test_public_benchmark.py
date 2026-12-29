@@ -12,6 +12,7 @@ import pytest
 from batch_symmetry_checker import (
     REPORT_SCHEMA_VERSION,
     AnalysisConfig,
+    MaterialsStructureCoreLoader,
     __version__,
     analyze_directory,
 )
@@ -73,6 +74,12 @@ def test_pinned_public_benchmark_contract(tmp_path: Path) -> None:
     assert not first.errors
     assert len(first.records) == 48
     assert _stable_payload(first) == _stable_payload(second)
+
+    core = analyze_directory(
+        config, loader=MaterialsStructureCoreLoader(), producer_version=__version__
+    )
+    assert core.status == "complete", core.errors
+    assert core.records == first.records
 
     combinations = Counter(
         (record.source_path, record.symprec_angstrom) for record in first.records
